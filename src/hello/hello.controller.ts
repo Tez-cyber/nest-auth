@@ -1,4 +1,4 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Param } from '@nestjs/common';
 import { HelloService } from './hello.service';
  
 // incoming request and returning responses
@@ -7,9 +7,14 @@ export class HelloController {
     // dependency injection
     constructor(private readonly helloService: HelloService) {}
 
-    @Get('get-hello')
+    @Get()
     getHello(): string {
         return this.helloService.getHello()
+    }
+
+    @Get('user/:name')
+    getHelloWithName(@Param('name') name: string): string {
+        return this.helloService.getHelloWithName(name)
     }
 }
  
