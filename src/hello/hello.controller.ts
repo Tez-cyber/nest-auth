@@ -1,4 +1,4 @@
-import { Controller, Get, Param } from '@nestjs/common';
+import { Controller, Get, Param, Query } from '@nestjs/common';
 import { HelloService } from './hello.service';
  
 // incoming request and returning responses
@@ -16,5 +16,12 @@ export class HelloController {
     getHelloWithName(@Param('name') name: string): string {
         return this.helloService.getHelloWithName(name)
     }
+
+    //  /hello/query?name=john
+    @Get('query')
+    getHelloWithQuery(@Query('name') name: string): string {
+        return this.helloService.getHelloWithName(name || 'world')
+    }
+ 
 }
  
